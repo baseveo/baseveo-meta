@@ -38,5 +38,5 @@ Baseveo Go service: catalog, SQL and saved scripts for Studio, restricted to the
 ## Conventions
 
 - Imports grouped as stdlib, external, then `github.com/baseveo`. Table-driven tests with testify, Arrange-Act-Assert.
-- `github.com/baseveo/baseveo-go` is vendored in `vendor/`: after a new tag, `go get github.com/baseveo/baseveo-go@<tag> && go mod tidy && go mod vendor`.
+- `github.com/baseveo/baseveo-go` is a Go module like the others, and `vendor/` is not committed: after a new tag, `go get github.com/baseveo/baseveo-go@<tag> && go mod tidy`.
 - Every route except `GET /healthz` and `GET /readyz` registers on the `api` mux, wrapped by `gatewayauth` (baseveo-go): nothing else on the root mux, otherwise the route accepts identity headers from anyone.
